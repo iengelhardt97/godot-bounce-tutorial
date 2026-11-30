@@ -25,7 +25,7 @@ func _on_mob_timeout() -> void:
 	add_child(mob)
 	
 	#Conn.ecting the mob to the scoring label as part of the spawn
-	mob.squashed.connect($UserInterface/ScoreLabel._on_mob_squashed.bind(mob.point_value))
+	mob.squashed.connect($UserInterface/Score_Label._on_mob_squashed.bind(mob.point_value))
 
 func _on_player_killed() -> void:
 	$MetaData/MobTimer.stop()
