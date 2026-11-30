@@ -1,9 +1,10 @@
 extends CharacterBody3D
 signal squashed
 
-@export var type : EnemyType
-@export var move_target : Node3D
 @onready var nav_agent : NavigationAgent3D = $NavigationAgent3D	
+var type : EnemyType
+var move_target : Node3D
+var point_value : int
 var speed : float
 var chase_range : int
 var initialized := false
@@ -63,6 +64,7 @@ func _physics_process(delta: float) -> void:
 # Setup: Sets base attributes for the instance
 func initialize(param_position : Vector3, param_type : EnemyType) -> void:
 	type = param_type
+	point_value = type.point_value
 	position = param_position
 	speed = randf_range(type.speed_min,type.speed_max)
 	chase_range = type.follow_distance

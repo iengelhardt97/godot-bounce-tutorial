@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_htu1o")
 speed_max = 6
+point_value = 2
 prey_group = "player"
 follow_distance = 6
 color = Color(0.7130523, 0.5629061, 0, 1)

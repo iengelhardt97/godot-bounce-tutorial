@@ -6,6 +6,7 @@
 script = ExtResource("1_npbxt")
 speed_min = 4
 speed_max = 5
+point_value = 3
 can_fly = true
 prey_group = "player"
 follow_distance = 6
