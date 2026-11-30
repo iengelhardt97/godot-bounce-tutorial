@@ -164,17 +164,6 @@ theme_override_colors/font_color = Color(0.069116935, 0.27021354, 0, 1)
 text = "SCORE: 0"
 script = ExtResource("6_21xkr")
 
-[node name="ColorRect" type="ColorRect" parent="UserInterface" unique_id=155795006]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1110.0
-offset_bottom = 610.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.4178962, 0.4178962, 0.4178962, 0.5568628)
-
 [connection signal="timeout" from="MetaData/MobTimer" to="." method="_on_mob_timeout"]
 [connection signal="triggered" from="StartZone" to="." method="_start_triggered"]
 [connection signal="killed" from="Player" to="." method="_on_player_killed"]

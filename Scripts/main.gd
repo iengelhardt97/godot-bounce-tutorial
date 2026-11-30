@@ -1,7 +1,6 @@
 extends Node3D
 @export var roster: EnemyRoster
 @export var mob_scene : PackedScene
-#var window_ratio := Vector2(get_window().size).aspect()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
