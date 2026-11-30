@@ -60,6 +60,10 @@ func _physics_process(delta: float) -> void:
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
 		$PlayerMesh.basis = Basis.looking_at(direction)
+		$PlayerAnimation.speed_scale = 4
+	else:
+		$PlayerAnimation.speed_scale = 1	
+
 	target_velocity.x = direction.x * speed_move
 	target_velocity.z = direction.z * speed_move
 	
@@ -67,5 +71,9 @@ func _physics_process(delta: float) -> void:
 		target_velocity.y = target_velocity.y - (gravity * delta)
 		
 	velocity = target_velocity
+	
+
 	move_and_slide()
+	# Added mesh arcing to ensure character animation aligns with turning	
+	$PlayerMesh.rotation.x = PI / 6 * velocity.y / speed_jump
 	
