@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyType" format=3 uid="uid://ckoqmytw4ifvi"]
+
+[ext_resource type="Script" uid="uid://dpvcasl11c7xk" path="res://Scripts/Resource/EnemyType.gd" id="1_htu1o"]
+
+[resource]
+script = ExtResource("1_htu1o")
+speed_max = 6
+prey_group = "player"
+follow_distance = 6
+color = Color(0.7130523, 0.5629061, 0, 1)
+metadata/_custom_type_script = "uid://dpvcasl11c7xk"

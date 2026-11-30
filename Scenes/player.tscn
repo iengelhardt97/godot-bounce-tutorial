@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cs5b545poxa14"]
+
+[ext_resource type="Script" uid="uid://dt5axuas4vbvb" path="res://Scripts/player.gd" id="1_v0iea"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fldrg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fldrg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t8ap0"]
+height = 1.5
+radius = 0.525
+
+[node name="Player" type="CharacterBody3D" unique_id=555248541 groups=["player"]]
+collision_mask = 6
+script = ExtResource("1_v0iea")
+max_jumps = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=812501832]
+shape = SubResource("CapsuleShape3D_fldrg")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=1078874714]
+unique_name_in_owner = true
+mesh = SubResource("CapsuleMesh_fldrg")
+
+[node name="MobDetection" type="Area3D" parent="." unique_id=1497364151]
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MobDetection" unique_id=1468057782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18645287, 0)
+shape = SubResource("CylinderShape3D_t8ap0")
+
+[connection signal="body_entered" from="MobDetection" to="." method="_on_mob_detection_body_entered"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://by7lgs1y7pka"]
+
+[ext_resource type="Script" uid="uid://yjsl05b16my8" path="res://Scripts/Zones/startzone.gd" id="1_q5b5v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o32l1"]
+albedo_color = Color(0.2509953, 0.5330203, 0.3778273, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fldrg"]
+material = SubResource("StandardMaterial3D_o32l1")
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t8ap0"]
+radius = 0.55
+
+[node name="StartZone" type="Area3D" unique_id=1754429596]
+script = ExtResource("1_q5b5v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=590481119]
+mesh = SubResource("CylinderMesh_fldrg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=738099068]
+shape = SubResource("CylinderShape3D_t8ap0")
+
+[connection signal="body_entered" from="." to="." method="_on_entered"]

@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://c86yipuw5vjsn"]
+
+[ext_resource type="Script" uid="uid://cqvhghoci332s" path="res://Scripts/main.gd" id="1_344ge"]
+[ext_resource type="Resource" uid="uid://dkc1005s3vmmg" path="res://Resources/Rosters/EnemyRosterBasic.tres" id="2_kry3j"]
+[ext_resource type="PackedScene" uid="uid://bwvrhn87uyye6" path="res://Scenes/enemy.tscn" id="6_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://by7lgs1y7pka" path="res://Scenes/startzone.tscn" id="7_jkdf5"]
+[ext_resource type="PackedScene" uid="uid://cs5b545poxa14" path="res://Scenes/player.tscn" id="8_wsu2k"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1svla"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ots34"]
+sky_material = SubResource("ProceduralSkyMaterial_1svla")
+
+[sub_resource type="Environment" id="Environment_qn1rc"]
+background_mode = 2
+sky = SubResource("Sky_ots34")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rk01k"]
+albedo_color = Color(0.8392157, 0.49411765, 0.33333334, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fldrg"]
+material = SubResource("StandardMaterial3D_rk01k")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7pwkw"]
+albedo_color = Color(0.8392157, 0.49411765, 0.33333334, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iceld"]
+albedo_color = Color(0.8392157, 0.49411765, 0.33333334, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pg4io"]
+albedo_color = Color(0.8392157, 0.49411765, 0.33333334, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_r48yj"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -19.806068, -0.5, -31.76463, 0, 0, 0, 0, 0, 0, 19.82668, -0.49987793, -31.702686, 0, 0, 0, 0, 0, 0, 19.787994, -0.49987793, 31.685774, 0, 0, 0, 0, 0, 0, -19.738594, -0.5, 31.704678),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_o32l1"]
+vertices = PackedVector3Array(-25.25, 0, -5.75, -14.25, 0, -5.75, -14.25, 0, -7.75, -13.75, 0, -8.25, -25.25, 0, -34.25, -11.5, 0, -7.75, -11.5, 0, -6.25, 25.25, 0, -6.5, -12, 0, -8.25, 25.25, 0, -34.25, -11.5, 0, 6.25, 25.25, 0, 6.5, -25.25, 0, 6, -14.25, 0, 6, -14.25, 0, 8, -13.75, 0, 8.5, -25.25, 0, 34.25, -11.5, 0, 7.75, -12.25, 0, 8.5, 25.25, 0, 34.25)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(7, 6, 5), PackedInt32Array(8, 3, 4), PackedInt32Array(8, 4, 5), PackedInt32Array(5, 4, 7), PackedInt32Array(7, 4, 9), PackedInt32Array(6, 7, 10), PackedInt32Array(10, 7, 11), PackedInt32Array(0, 1, 12), PackedInt32Array(12, 1, 13), PackedInt32Array(12, 13, 14), PackedInt32Array(14, 15, 12), PackedInt32Array(12, 15, 16), PackedInt32Array(17, 10, 11), PackedInt32Array(16, 15, 18), PackedInt32Array(18, 17, 16), PackedInt32Array(16, 17, 11), PackedInt32Array(16, 11, 19)]
+agent_radius = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t8ap0"]
+size = Vector3(1, 1, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fldrg"]
+size = Vector3(1, 1, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rk01k"]
+size = Vector3(52, 1, 70)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1n0d2"]
+size = Vector3(50, 1, 70)
+
+[sub_resource type="Theme" id="Theme_kry3j"]
+default_font_size = 22
+
+[node name="Node3D" type="Node3D" unique_id=777286901]
+script = ExtResource("1_344ge")
+roster = ExtResource("2_kry3j")
+mob_scene = ExtResource("6_fdnlq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=598018867]
+environment = SubResource("Environment_qn1rc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1898237988]
+transform = Transform3D(-0.94504035, -0.22878632, 0.23357134, -0.13470043, 0.9233857, 0.3594644, -0.29791698, 0.3082462, -0.9034544, 0, 5.4854474, -13.530197)
+shadow_enabled = true
+
+[node name="MetaData" type="Node3D" parent="." unique_id=1876450964]
+
+[node name="MobTimer" type="Timer" parent="MetaData" unique_id=377449005]
+wait_time = 0.5
+
+[node name="StartZone" parent="." unique_id=1754429596 instance=ExtResource("7_jkdf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -7)
+
+[node name="SpawnGuide" type="Node3D" parent="." unique_id=2128017772]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnGuide" unique_id=1123548018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -32)
+mesh = SubResource("CylinderMesh_fldrg")
+surface_material_override/0 = SubResource("StandardMaterial3D_7pwkw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="SpawnGuide" unique_id=1349993184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -32)
+mesh = SubResource("CylinderMesh_fldrg")
+surface_material_override/0 = SubResource("StandardMaterial3D_iceld")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SpawnGuide" unique_id=390250379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 32)
+mesh = SubResource("CylinderMesh_fldrg")
+surface_material_override/0 = SubResource("StandardMaterial3D_pg4io")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="SpawnGuide" unique_id=1789196927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 32)
+mesh = SubResource("CylinderMesh_fldrg")
+
+[node name="SpawnPath" type="Path3D" parent="." unique_id=647562862]
+curve = SubResource("Curve3D_r48yj")
+
+[node name="SpawnLocations" type="PathFollow3D" parent="SpawnPath" unique_id=1616395728]
+transform = Transform3D(-0.0015631153, -3.0800295e-06, -0.9999988, 0, 1, -3.0800331e-06, 0.9999988, -4.814447e-09, -0.0015631153, -19.806068, -0.5, -31.76463)
+
+[node name="Player" parent="." unique_id=555248541 instance=ExtResource("8_wsu2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5488688, 0)
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1591296472]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=517192879]
+transform = Transform3D(-4.371139e-08, -0.64278764, 0.76604444, 0, 0.76604444, 0.64278764, -1, 2.809714e-08, -3.3484866e-08, 14.305187, 10.666515, 0.0043649673)
+projection = 1
+size = 17.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1209491426]
+navigation_mesh = SubResource("NavigationMesh_o32l1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D" unique_id=734888514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D" unique_id=544557536]
+shape = SubResource("BoxShape3D_t8ap0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/StaticBody3D" unique_id=1013882168]
+mesh = SubResource("BoxMesh_fldrg")
+
+[node name="GroundStatic" type="StaticBody3D" parent="NavigationRegion3D" unique_id=600880152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="GroundCollision" type="CollisionShape3D" parent="NavigationRegion3D/GroundStatic" unique_id=2108255417]
+shape = SubResource("BoxShape3D_rk01k")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="NavigationRegion3D/GroundStatic" unique_id=1580129547]
+layers = 4
+mesh = SubResource("BoxMesh_1n0d2")
+
+[node name="Control" type="Control" parent="." unique_id=818568231]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_kry3j")
+
+[node name="ScoreLabel" type="Label" parent="Control" unique_id=586485291]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 101.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.28606915, 0.83811337, 0, 1)
+text = "SCORE: 0"
+
+[connection signal="timeout" from="MetaData/MobTimer" to="." method="_on_mob_timeout"]
+[connection signal="triggered" from="StartZone" to="." method="_start_triggered"]
+[connection signal="killed" from="Player" to="." method="_on_player_killed"]
