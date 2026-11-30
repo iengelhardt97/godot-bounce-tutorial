@@ -198,6 +198,20 @@ theme_override_colors/font_color = Color(0.069116935, 0.27021354, 0, 1)
 text = "SCORE: 0"
 script = ExtResource("6_21xkr")
 
+[node name="ToDoList_Label" type="Label" parent="UserInterface" unique_id=1042702190]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.06666667, 0.25490198, 0, 0.25882354)
+text = "- Change enemy hits to damage every frame"
+
 [connection signal="timeout" from="MetaData/MobTimer" to="." method="_on_mob_timeout"]
 [connection signal="triggered" from="StartZone" to="." method="_start_triggered"]
 [connection signal="killed" from="Player" to="." method="_on_player_killed"]

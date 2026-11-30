@@ -4,15 +4,23 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$UserInterface/PlayAgain_Bkg.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
+# Helper: Catches any pressed events
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept") and $UserInterface/PlayAgain_Bkg.visible:
+		get_tree().reload_current_scene()
+
+# Signal (Listener): Starts MobTimer when called
 func _start_triggered() -> void:
 	$MetaData/MobTimer.start()
 
+# Signal (Listener): Instantiates and initializes a new mob along the SpawnPath/SpawnLocations
+# 	+ also handles point collection when a mob is killed
 func _on_mob_timeout() -> void:
 	var mob = mob_scene.instantiate()
 	
@@ -27,5 +35,7 @@ func _on_mob_timeout() -> void:
 	#Conn.ecting the mob to the scoring label as part of the spawn
 	mob.squashed.connect($UserInterface/Score_Label._on_mob_squashed.bind(mob.point_value))
 
+# Signal (Listener): Stops MobTimer and reveals PlayAgain* nodes when called
 func _on_player_killed() -> void:
 	$MetaData/MobTimer.stop()
+	$UserInterface/PlayAgain_Bkg.show()
